@@ -1,5 +1,6 @@
 "use server";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { supabaseServidor, inicioDo, type Papel } from "@/lib/supabase";
 
 export type Estado = { erro?: string; ok?: string } | undefined;
@@ -23,7 +24,7 @@ export async function cadastrar(_: Estado, f: FormData): Promise<Estado> {
     email: String(f.get("email")).trim(),
     password: senha,
     options: {
-      emailRedirectTo: (process.env.NEXT_PUBLIC_SITE_URL ?? "") + "/auth/confirmar",
+      emailRedirectTo: (await siteUrl()) + "/auth/confirmar",
       data: {
         nome: String(f.get("nome")).trim(),
         telefone: String(f.get("telefone")).trim(),
@@ -33,6 +34,13 @@ export async function cadastrar(_: Estado, f: FormData): Promise<Estado> {
   });
   if (error) return { erro: "Não foi possível criar a conta: " + error.message };
   return { ok: "Conta criada. Enviamos um e-mail de confirmação: clique no link e depois entre." };
+}
+
+async function siteUrl() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
+  return `${h.get("x-forwarded-proto") ?? "https"}://${host}`;
 }
 
 export async function sair() {
