@@ -25,7 +25,7 @@ Toda mudança de etapa passa por funções no banco que conferem o perfil e a et
    - Em *Project Settings > API*, copie a *Project URL* e a chave *anon public*.
    - Em *Authentication > URL Configuration*, coloque o endereço do site em *Site URL* (ex.: `https://www.seudominio.com.br`)
      e adicione `https://www.seudominio.com.br/auth/confirmar` em *Redirect URLs*.
-2. **Vercel**: em [vercel.com](https://vercel.com), entre com o GitHub e importe o repositório `hs-agro-plataforma`.
+2. **Vercel**: em [vercel.com](https://vercel.com), entre com o GitHub e importe o repositório `hs-agro-platafoema`.
    Em *Environment Variables*, cadastre as variáveis do arquivo `.env.example`. Clique em *Deploy*.
 3. **Domínio**: registre o domínio no [Registro.br](https://registro.br). Na Vercel, em *Settings > Domains*,
    adicione o domínio e copie os registros DNS que ela mostrar para o painel do Registro.br.
